@@ -5,10 +5,9 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.Region;
-import javafx.scene.text.Font;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -93,7 +92,7 @@ public class Main extends Application {
     }
 
     private void openImageRecognitionView() {
-        ImageRecognitionView view = new ImageRecognitionView();
+        ImageRecognitionView2 view = new ImageRecognitionView2();
         Button btnBack = new Button("Volver");
         btnBack.setOnAction(e -> primaryStage.setScene(welcomeScene));
         btnBack.getStyleClass().add("secondary-button");
@@ -148,6 +147,27 @@ public class Main extends Application {
     // Métodos vacíos o de ayuda (si necesitas personalizar comportamiento)
     public void showWelcome() {
         primaryStage.setScene(welcomeScene);
+    }
+
+    private void showCreditsModal() {
+        Stage dialog = new Stage();
+        dialog.initOwner(primaryStage);
+        dialog.initModality(Modality.APPLICATION_MODAL);
+        dialog.setTitle("Créditos");
+
+        Label lbl = new Label("Créditos:\nEquipo 1 - Proyecto de Monitoreo Visual\nAutor: (tu nombre aquí)");
+        lbl.setWrapText(true);
+        Button btnClose = new Button("Cerrar");
+        btnClose.setOnAction(e -> dialog.close());
+
+        VBox box = new VBox(10, lbl, btnClose);
+        box.setPadding(new Insets(12));
+        box.setAlignment(Pos.CENTER);
+
+        Scene scene = new Scene(box, 360, 140);
+        scene.getStylesheets().add("file:src/styles.css");
+        dialog.setScene(scene);
+        dialog.showAndWait();
     }
 
     public static void main(String[] args) {
