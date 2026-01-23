@@ -98,6 +98,6 @@ mvn javafx:run
 
 ---
 
-##  Créditos:JONATHAN ZAMBRANO,COLABORACION DE API DEL MODELO HUMBERTO IRVING
+##  Créditos:JONATHAN ZAMBRANO
 
 Desarrollado por el **Equipo 1 - Proyecto de Monitoreo Visual**.
