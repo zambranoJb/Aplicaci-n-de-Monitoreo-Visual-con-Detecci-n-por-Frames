@@ -1,67 +1,103 @@
-Instrucciones para compilar y ejecutar (Windows - PowerShell)
+#  Aplicación de Monitoreo Visual con DETECCION POR INTELIGENCI ARTIFICIAL
 
-Requisitos:
-- JDK 11+ (se recomienda 17 o 20).
-- JavaFX SDK correspondiente a tu JDK (descargar desde https://openjfx.io).
+Este proyecto es un sistema de **Monitoreo Visual con Detección de Objetos** basado en una arquitectura **Cliente-Servidor**. Combina una interfaz gráfica moderna en **JavaFX** con la potencia de **Python y OpenCV** para la detección inteligente de objetos en tiempo real.
 
-Pasos rápidos (ejemplo usando la ruta que tienes: `C:\javafx-sdk-25\javafx-sdk-25.0.1\lib`)
+![Java](https://img.shields.io/badge/Client-JavaFX-orange) ![Python](https://img.shields.io/badge/Server-Python%20Flask-blue) ![AI](https://img.shields.io/badge/AI-MobileNet%20SSD-green)
 
-1) Compilar (abre PowerShell en la carpeta del proyecto):
+---
 
-```powershell
-cd "C:\Users\jonat\OneDrive\Desktop\Aplicación de Monitoreo Visual con Detección por Frames" 
-Guía rápida y muy simple para charly (Windows PowerShell)
+##  Características Principales
 
-Qué necesitas
-- Java instalado (JDK 11 o superior).
-- JavaFX descargado y descomprimido. Ejemplo de ruta que tú usas: `C:\javafx-sdk-25\javafx-sdk-25.0.1\lib`.
+El sistema permite la detección de **19 clases de objetos** (Personas, vehículos, animales, etc.) a través de tres módulos principales:
 
-Pasos (copia y pega en PowerShell)
+### 1. Reconocimiento de Imágenes
+- Carga imágenes estáticas (JPG/PNG).
+- Envía la imagen al servidor para su análisis.
+- Dibuja cajas delimitadoras (Bounding Boxes) sobre los objetos detectados.
 
-1) Ve a la carpeta del proyecto y crea la carpeta `out`:
+### 2. Procesamiento de Video
+- Carga archivos de video (MP4, AVI).
+- Procesa el video frame a frame.
+- Visualización fluida con detección asíncrona.
+- Tabla de resultados en tiempo real.
 
-```powershell
-cd "C:\Users\jonat\OneDrive\Desktop\Aplicación de Monitoreo Visual con Detección por Frames"
-mkdir out
+### 3. Cámara en Vivo (Webcam)
+- Conexión directa a la cámara web.
+- Transmisión en tiempo real al servidor de IA.
+- Detección de objetos sobre el flujo de video en vivo.
+
+---
+
+## ARQUITECTURA DEL SISTEMA
+
+El proyecto está dividido en dos partes que se comunican vía red (HTTP/JSON):
+
+###  Backend (Servidor)
+- **Lenguaje:** Python 3.
+- **Framework:** Flask (API REST).
+- **Core IA:** OpenCV + MobileNet SSD (Red Neuronal Convolucional pre-entrenada).
+- **Función:** Recibe imágenes en Base64, las procesa y devuelve coordenadas (JSON) de los objetos encontrados.
+
+###  Frontend (Cliente)
+- **Lenguaje:** Java 17.
+- **Framework UI:** JavaFX.
+- **Dependencias:** Maven, OkHttp (para peticiones), JavaCV (para manejo multimedia).
+- **Función:** Interfaz de usuario amigable, captura de cámara/video y visualización de resultados.
+
+---
+
+##  Requisitos Previos
+
+- **Java JDK 17** o superior.
+- **Apache Maven**.
+- **Python 3.10** o superior.
+
+---
+
+##  Instalación y Ejecución
+
+Al ser un sistema distribuido, necesitas correr ambas partes (pueden estar en la misma PC o en diferentes).
+
+### Paso 1: Iniciar el Servidor (Python)
+Entra a la carpeta del servidor y prepara el entorno:
+
+```bash
+cd api-python
+# Crear entorno virtual (solo la primera vez)
+python -m venv .venv
+
+# Activar entorno (Windows)
+.\.venv\Scripts\Activate.ps1
+
+# Instalar dependencias
+pip install -r requirements.txt
+
+# Iniciar servidor
+python app.py
+```
+*El servidor iniciará en el puerto 5000 (`http://localhost:5000`).*
+
+### Paso 2: Iniciar el Cliente (Java App)
+Desde la raíz del proyecto, usa Maven para iniciar la aplicación:
+
+```bash
+mvn javafx:run
 ```
 
-2) Dile a PowerShell dónde está JavaFX (cambia la ruta si la guardaste en otro lugar):
+### Paso 3: Conectar
+1. En la App, ingresa la **IP** del servidor (ej. `127.0.0.1` si es local, o la IP de red si es remoto).
+2. Puerto: `5000`.
+3. Selecciona la clase a detectar (ej. "Persona") o "Todas".
+4. ¡Inicia el monitoreo!
 
-```powershell
-$env:JAVAFX = "C:\javafx-sdk-25\javafx-sdk-25.0.1\lib"
-```
+---
 
-3) Compilar (crea los archivos listos para ejecutar):
+##  Capturas de Pantalla
 
-```powershell
-javac --module-path $env:JAVAFX --add-modules javafx.controls,javafx.fxml -d out src\\*.java
-```
+*(Espacio reservado para agregar capturas de tu interfaz)*
 
-4) Ejecutar la aplicación:
+---
 
-```powershell
-java --module-path $env:JAVAFX --add-modules javafx.controls,javafx.fxml -cp out Main
-```
+##  Créditos:JONATHAN ZAMBRANO,COLABORACION DE API DEL MODELO HUMBERTO IRVING
 
-Consejos rápidos
-- Si ves un error que dice que falta `javafx.controls` o `javafx.fxml`, revisa que la ruta en `$env:JAVAFX` sea la correcta y que exista la carpeta `lib` dentro del SDK.
-- Si el compilador muestra una advertencia "uses unchecked or unsafe operations", no te preocupes: es solo una advertencia y no impide que la app funcione.
-
-Usar una imagen de fondo personalizada
-- Crea una carpeta `img` dentro del proyecto (si aún no existe) y coloca la imagen que quieres usar como fondo.
-- Nombra la imagen `background.jpg` (ruta esperada: `img/background.jpg`). El CSS carga `file:img/background.jpg` por defecto.
-- Si prefieres usar otra ubicación o nombre, edita `src/styles.css` y cambia la URL en la regla `.app-root`.
-
-Ejemplo (PowerShell) para crear la carpeta y copiar una imagen desde otra ruta:
-```powershell
-cd "C:\Users\jonat\OneDrive\Desktop\Aplicación de Monitoreo Visual con Detección por Frames"
-mkdir img
-Copy-Item "C:\ruta\a\tu\imagen.jpg" -Destination .\img\background.jpg
-``` 
-
-cd "C:\Users\jonat\OneDrive\Desktop\Aplicación de Monitoreo Visual con Detección por Frames"
-$env:JAVAFX = "C:\javafx-sdk-25\javafx-sdk-25.0.1\lib"   # ajusta la ruta a tu SDK
-javac --module-path $env:JAVAFX --add-modules javafx.controls,javafx.fxml -d out src\*.java
-java --module-path $env:JAVAFX --add-modules javafx.controls,javafx.fxml -cp out Main
-
-
+Desarrollado por el **Equipo 1 - Proyecto de Monitoreo Visual**.
