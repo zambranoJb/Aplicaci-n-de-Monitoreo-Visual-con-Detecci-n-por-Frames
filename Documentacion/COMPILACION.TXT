@@ -1,0 +1,14 @@
+TERMINAL 1: El Servidor (Inteligencia Artificial)
+cd "C:\Users\jonat\OneDrive\Desktop\Aplicación de Monitoreo Visual con Detección por Frames\api-python"
+.\.venv\Scripts\Activate.ps1
+python app.py
+
+TERMINAL 2: El Cliente (Aplicación Visual)
+cd "C:\Users\jonat\OneDrive\Desktop\Aplicación de Monitoreo Visual con Detección por Frames"
+C:\apache-maven-3.9.12\bin\mvn.cmd javafx:run
+
+---------------------------------------------------------
+NOTA: Si la aplicación Java falla o da errores extraños, 
+ejecuta este comando primero para limpiar y recompilar:
+C:\apache-maven-3.9.12\bin\mvn.cmd clean compile
+---------------------------------------------------------

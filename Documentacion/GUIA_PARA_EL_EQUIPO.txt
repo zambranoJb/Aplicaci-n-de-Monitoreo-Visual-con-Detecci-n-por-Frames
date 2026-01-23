@@ -1,0 +1,55 @@
+================================================================================
+          GUÍA DE CONEXIÓN - PROYECTO MONITOREO VISUAL (CLIENTE-SERVIDOR)
+================================================================================
+
+Este sistema funciona con 1 SERVIDOR (La computadora de Zambrano) y múltiples CLIENTES (Las computadoras de los demás).
+
+PASO 1: ZAMBRANO (El Servidor)
+--------------------------------------------------------------------------------
+1. Conéctate a la red (Wifi de la escuela o Datos Móviles).
+   IMPORTANTE: Todos deben estar en las MISMA red si es posible, o que el Servidor sea visible.
+
+2. Abre una terminal (PowerShell o CMD) y averigua TU DIRECCIÓN IP del momento.
+   Escribe el comando:
+       ipconfig
+
+   Busca la línea que dice "Dirección IPv4" (ejemplo: 192.168.1.55 o 10.22.40.12).
+   ANÓTALA O DÍCTASELA A TUS COMPAÑEROS. ESTA ES LA "IP DEL SERVIDOR".
+
+3. En esa misma terminal, enciende el Cerebro (Python):
+       cd "C:\Users\jonat\OneDrive\Desktop\Aplicación de Monitoreo Visual con Detección por Frames\api-python"
+       .\.venv\Scripts\Activate.ps1
+       python app.py
+
+   (Debe decir "Running on http://0.0.0.0:5000").
+   ¡NO CIERRES ESTA VENTANA!
+
+PASO 2: LOS COMPAÑEROS (Los Clientes)
+--------------------------------------------------------------------------------
+1. Abran su terminal en la carpeta del proyecto.
+2. Ejecuten la aplicación:
+       mvn javafx:run
+
+3. Cuando abra la ventana:
+   - Vayan a "Camera Live" o "Video Processing".
+   - En el campo "IP", borren "127.0.0.1" y escriban la IP QUE LES DIJE XD (ej. 192.168.1.55).
+   - En el campo "Puerto", asegúrense que diga: 5000.
+   - Seleccionen qué quieren detectar (ej. "Persona").
+   - Denle a "Encender cámara" o "Procesar".
+
+--------------------------------------------------------------------------------
+SOLUCIÓN DE PROBLEMAS (SI NO CONECTA)
+--------------------------------------------------------------------------------
+Si al darle conectar NO pasa nada o da error:
+
+A) CULPA DEL FIREWALL (Suele ser esto):
+   La computadora de Zambrano probablemente esté bloqueando la entrada.
+   Solución Rápida en el momento: 
+   - Zambrano debe abrir "Firewall de Windows" -> "Permitir una aplicación...".
+   - Buscar "python" y marcar las casillas "Privada" y "Pública".
+   - O desactivar momentáneamente el firewall (solo para la demo).
+
+B) REDES DIFERENTES:
+   Si el Wifi de la escuela es muy estricto (bloquea conexiones entre alumnos), 
+   usen el "Punto de Acceso Móvil" (Hotspot) del celular de uno de ustedes 
+   y conéctense todos a ese celular. Eso crea una red local perfecta.

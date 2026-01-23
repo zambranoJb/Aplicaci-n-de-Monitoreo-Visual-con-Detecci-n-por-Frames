@@ -1,0 +1,39 @@
+================================================================================
+          GUÍA DE CONEXIÓN - PROYECTO MONITOREO VISUAL (CLIENTE-SERVIDOR)
+================================================================================
+
+Este sistema funciona con 1 SERVIDOR (La computadora de Zambrano) y múltiples CLIENTES (Las computadoras de los demás).
+
+PASO 1: ZAMBRANO (El Servidor)
+--------------------------------------------------------------------------------
+1. Conéctate a la red (Wifi de la escuela o Datos Móviles).
+   IMPORTANTE: Todos deben estar en las MISMA red.
+
+2. Abre una terminal (PowerShell) y busca tu IP:
+       ipconfig
+   (Busca "Dirección IPv4", ej: 192.168.1.55). ANÓTALA.
+
+3. Enciende el Cerebro:
+       cd "RUTA_DE_TU_CARPETA\api-python"
+       .\.venv\Scripts\Activate.ps1
+       python app.py
+
+PASO 2: LOS COMPAÑEROS (Los Clientes)
+--------------------------------------------------------------------------------
+1. Descompriman la carpeta que les pasaron.
+2. Abran una terminal en esa carpeta.
+3. Ejecuten:
+       mvn javafx:run
+   (Si falla la primera vez, prueben: mvn clean compile y luego otra vez mvn javafx:run)
+
+4. En la App:
+   - Vayan a "Camera Live" o "Video Processing".
+   - CAMPO IP: Escriban la IP que les dicte Zambrano (ej. 192.168.1.55).
+   - CAMPO PUERTO: 5000.
+   - Denle a "Encender" o "Procesar".
+
+--------------------------------------------------------------------------------
+¿NO CONECTA?
+--------------------------------------------------------------------------------
+- Zambrano: Revisa si tu Firewall está bloqueando (Desactívalo un momento si es necesario).
+- Todos: Conéctense al Hotspot (Datos) de un celular para asegurar que están en la misma red local.

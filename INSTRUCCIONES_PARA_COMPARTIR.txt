@@ -1,0 +1,33 @@
+GUÍA SUPER DETALLADA PARA PREPARAR EL ZIP (SOLO CLIENTES)
+
+Paso 1: HAZ UNA COPIA
+---------------------
+No trabajes sobre tu carpeta original.
+1. Ve al Escritorio (o donde tengas la carpeta).
+2. Copia la carpeta "Aplicación de Monitoreo Visual..."
+3. Pégala y cámbiale el nombre a "PROYECTO_PARA_EQUIPO".
+
+Paso 2: LIMPIEZA DE LA COPIA
+---------------------
+Entra en esa carpeta nueva ("PROYECTO_PARA_EQUIPO") y elimina CUIDADOSAMENTE lo siguiente:
+
+[🔴 BORRAR SIN MIEDO] (Son carpetas o archivos que NO necesitan tus amigos):
+1. Carpeta "api-python"      -> ¡BORRAR! (Ese es el cerebro, tú ya lo tienes).
+2. Carpeta "target"          -> ¡BORRAR! (Pesa mucho, ellos la generarán solos).
+3. Carpeta ".git"            -> ¡BORRAR! (Si la ves, bórrala. Es historial oculto).
+4. Carpeta "out"             -> ¡BORRAR! (Archivos temporales de compilación).
+5. Carpeta "FLASK"           -> ¡BORRAR! (Carpeta vieja).
+6. Archivos "build_log..."   -> ¡BORRAR! (Registros de errores viejos).
+
+[🟢 DEJAR QUIETO] (Esto es lo que SÍ necesitan):
+1. Carpeta "src"             -> ¡DEJAR! (Es el código principal Java).
+2. Carpeta "Documentacion"   -> ¡DEJAR! (Tiene las guías).
+3. Archivo "pom.xml"         -> ¡DEJAR! (Indispensable para que funcione).
+4. Archivo "mvnw" y carpeta ".mvn" -> ¡DEJAR! (Ayudan a ejecutarlo).
+5. Archivo "GUIA_PARA_EL_EQUIPO.txt" -> ¡DEJAR! (Si está ahí).
+
+Paso 3: CREAR ZIP
+---------------------
+Ahora que tu carpeta "PROYECTO_PARA_EQUIPO" está limpia y ligera:
+- Clic derecho sobre ella -> Enviar a -> Carpeta comprimida (ZIP).
+- Ese archivo ZIP es el que mandas por WhatsApp.
